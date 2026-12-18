@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3:40</title>
+<meta name="claude:search" content="3:40 è un gioco horror escape room punta e clicca: ti svegli nello scantinato di un serial killer e hai un'ora per scappare prima che torni. Ti giri tra quattro pareti, ti avvicini agli oggetti, li raccogli e li combini, apri lucchetti e tastierini, mentre suoni e gocce dal soffitto ti mettono ansia.">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="3:40">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <span id="wallname">Parete nord</span>
+    <span id="timer">60:00</span>
+    <button id="mute" aria-label="Audio acceso" title="Audio">🔊</button>
+  </header>
+  <div id="stage">
+    <div id="box">
+      <div id="cam">
+        <img id="bg" alt="">
+        <canvas id="fx"></canvas>
+        <div id="ov"></div>
+        <div id="hs"></div>
+      </div>
+    </div>
+    <div id="tag"></div>
+    <button class="arrow" id="left" aria-label="Girati a sinistra">‹</button>
+    <button class="arrow" id="right" aria-label="Girati a destra">›</button>
+    <button id="back">Indietro</button>
+    <div id="msg" role="status"></div>
+    <div id="dark"></div>
+  </div>
+  <footer>
+    <div id="inv"></div>
+    <span id="empty">Inventario vuoto</span>
+    <button id="combine" disabled>Combina</button>
+  </footer>
+</div>
+
+<div id="panel" class="ov"><div class="card" id="card"></div></div>
+
+<div id="intro">
+  <div id="crawl"></div>
+  <div id="startbox">
+    <h1>3:40</h1>
+    <p>Hai 60 minuti per scappare.</p>
+    <p class="note">Gioca con le cuffie, volume alto.</p>
+    <button class="btn red" id="start">Inizia</button>
+    <div id="install"></div>
+  </div>
+  <button class="btn" id="skip">Salta</button>
+</div>
+
+<div id="end" class="ov"><div class="card" id="endcard"></div></div>
+<div id="scare"><img alt=""></div>
+<div id="wait">Tocca lo schermo.</div>
+<div id="rot">Gira il telefono in orizzontale.</div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/scares.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
