@@ -122,6 +122,9 @@ var Data = (function () {
     ]
   };
 
+  // Gocce dal soffitto: da dove cadono e dove finiscono (in % dell'immagine), size = grandezza delle increspature.
+  const DRIPS = { nord: { from: [15, 0], to: [15, 88], size: 1 }, pozza: { from: [50, 0], to: [50, 57], size: 4 } };
+
   // Eventi fissi della scaletta (ms dall'inizio)
   const TIMELINE = [[5, 'pipes'], [12, 'car'], [20, 'pipes'], [28, 'car'], [40, 'steps'], [50, 'door']]
     .map(([m, kind]) => ({ atMs: m * 60000, kind }));
@@ -139,7 +142,7 @@ var Data = (function () {
   const IMAGES = {};
   IMAGE_NAMES.forEach(n => { IMAGES[n] = 'img/' + n + '.' + EXT; });
 
-  const api = { IMAGES, TIMELINE, ITEMS, RECIPES, VIEWS, CLOSEUPS, CLOCK, TEXT, WALLS: ['nord', 'est', 'sud', 'ovest'] };
+  const api = { DRIPS, IMAGES, TIMELINE, ITEMS, RECIPES, VIEWS, CLOSEUPS, CLOCK, TEXT, WALLS: ['nord', 'est', 'sud', 'ovest'] };
   if (typeof module !== 'undefined') module.exports = api;
   return api;
 })();

@@ -91,6 +91,25 @@ async function main(url = GAME) {
     await p.evaluate(() => { const s = __340.state; s.inv = ['moneta', 'filo', 'batterie', 'torcia', 'foto', 'nastro', 'chiave_inglese', 'calamita', 'spago', 'chiave_porta']; __340.redraw(); });
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= 640), 'no horizontal page overflow');
 
+    // 4. Atmosfera: timer che sparisce negli ultimi 5 minuti, audio acceso
+    p = watch(await b.newPage({ viewport: { width: 1280, height: 720 } }));
+    const u = new URL(url); u.searchParams.set('dur', '305');
+    await p.goto(u.href); await startGame(p);
+    ok(await p.evaluate(() => window.__340.audioState()) === 'running', 'audio running after Inizia');
+    await p.waitForTimeout(600);
+    ok(/^05:0\d$/.test(await p.textContent('#timer')), 'timer shows 05:0x, got ' + await p.textContent('#timer'));
+    await p.waitForTimeout(16000);
+    ok((await p.textContent('#timer')) === '--:--', 'timer hidden in the last minutes');
+    ok(await p.evaluate(() => window.__340.events.includes('heartbeat')), 'heartbeat started');
+
+    // 5. Tempo scaduto: jumpscare e schermata finale
+    p = watch(await b.newPage({ viewport: { width: 1280, height: 720 } }));
+    u.searchParams.set('dur', '3');
+    await p.goto(u.href); await startGame(p);
+    await p.waitForSelector('#end.on', { timeout: 12000 });
+    ok(/È tornato/.test(await p.textContent('#end')), 'lost screen');
+    ok(await p.evaluate(() => window.__340.events.includes('jumpscare')), 'jumpscare shown');
+
     ok(errors.length === 0, 'page errors: ' + errors.join(' | '));
     console.log('OK');
   } finally { await b.close(); }
