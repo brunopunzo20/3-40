@@ -122,7 +122,11 @@ var Data = (function () {
     ]
   };
 
-  const api = { ITEMS, RECIPES, VIEWS, CLOSEUPS, CLOCK, TEXT, WALLS: ['nord', 'est', 'sud', 'ovest'] };
+  // Eventi fissi della scaletta (ms dall'inizio)
+  const TIMELINE = [[5, 'pipes'], [12, 'car'], [20, 'pipes'], [28, 'car'], [40, 'steps'], [50, 'door']]
+    .map(([m, kind]) => ({ atMs: m * 60000, kind }));
+
+  const api = { TIMELINE, ITEMS, RECIPES, VIEWS, CLOSEUPS, CLOCK, TEXT, WALLS: ['nord', 'est', 'sud', 'ovest'] };
   if (typeof module !== 'undefined') module.exports = api;
   return api;
 })();
