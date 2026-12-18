@@ -223,3 +223,21 @@ test('no soft-lock: win reachable from every reachable state', () => {
 });
 
 module.exports = { explore, solve, fresh };
+
+test('every image key used by Engine.image exists in Data.IMAGES', () => {
+  const { nodes } = explore();
+  const used = new Set(['jumpscare', 'porta_aperta', 'calendario']);
+  for (const [, s0] of nodes) {
+    for (const w of WALLS) {
+      const s = clone(s0); s.closeup = null; s.view = w; used.add(Engine.image(s));
+      for (const id of Object.keys(Data.CLOSEUPS)) {
+        s.closeup = id; used.add(Engine.image(s));
+        Engine.overlays(s).items.forEach(o => used.add(o.img));
+      }
+    }
+  }
+  Object.values(Data.ITEMS).forEach(i => used.add(i.img));
+  const missing = [...used].filter(k => !(k in Data.IMAGES));
+  assert.deepEqual(missing, []);
+  assert.equal(Object.keys(Data.IMAGES).length, 39);
+});

@@ -126,7 +126,20 @@ var Data = (function () {
   const TIMELINE = [[5, 'pipes'], [12, 'car'], [20, 'pipes'], [28, 'car'], [40, 'steps'], [50, 'door']]
     .map(([m, kind]) => ({ atMs: m * 60000, kind }));
 
-  const api = { TIMELINE, ITEMS, RECIPES, VIEWS, CLOSEUPS, CLOCK, TEXT, WALLS: ['nord', 'est', 'sud', 'ovest'] };
+  // Immagini: nomi esatti dell'elenco "3:40 — immagini da generare". EXT cambia quando arrivano quelle vere.
+  const EXT = 'svg';
+  const IMAGE_NAMES = [
+    'parete_nord', 'parete_est', 'parete_sud', 'parete_ovest',
+    'porta', 'porta_aperta', 'grata_chiusa', 'grata_aperta', 'muro_buio', 'muro_torcia', 'tavolo_buio', 'tavolo_luce',
+    'cassetto_chiuso', 'cassetto_aperto', 'lavandino', 'materasso', 'brandina', 'baule_chiuso', 'baule_aperto',
+    'bacheca', 'bacheca_senza', 'orologio', 'orologio_retro', 'calendario', 'pozza', 'jumpscare',
+    'oggetto_moneta', 'oggetto_filo', 'oggetto_batterie', 'oggetto_torcia', 'oggetto_foto_a', 'oggetto_foto_b', 'oggetto_foto',
+    'oggetto_nastro', 'oggetto_chiave_inglese', 'oggetto_calamita', 'oggetto_spago', 'oggetto_pesca', 'oggetto_chiave'
+  ];
+  const IMAGES = {};
+  IMAGE_NAMES.forEach(n => { IMAGES[n] = 'img/' + n + '.' + EXT; });
+
+  const api = { IMAGES, TIMELINE, ITEMS, RECIPES, VIEWS, CLOSEUPS, CLOCK, TEXT, WALLS: ['nord', 'est', 'sud', 'ovest'] };
   if (typeof module !== 'undefined') module.exports = api;
   return api;
 })();
