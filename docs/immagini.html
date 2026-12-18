@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3:40 — immagini da generare</title>
+<meta name="claude:search" content="Elenco delle immagini da generare con un'intelligenza artificiale per il gioco horror 3:40: pareti di uno scantinato, primi piani e oggetti. Ogni immagine ha il nome del file da usare e una descrizione pronta da copiare con un pulsante. Pagina scura con accenti rossi.">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0c0b;--ink:#ece5da;--dim:#9b9287;--red:#c8312b;--card:#181513}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:0 auto;padding:28px 16px 60px}
+h1{font:52px/1.05 'Special Elite',monospace;color:var(--red);margin:0 0 6px}
+h2{font:28px/1.1 'Special Elite',monospace;margin:40px 0 6px;border-bottom:1px solid #3a322b;padding-bottom:8px}
+.lead{font-size:17px;max-width:66ch}
+ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
+.box{background:var(--card);border-left:3px solid var(--red);padding:14px 16px;border-radius:4px;margin:14px 0}
+.it{background:var(--card);border-radius:8px;padding:14px 16px;margin:12px 0}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.fn{font:600 16px Inter,sans-serif;color:#fff}
+.fn code{background:#2b2420;padding:2px 8px;border-radius:4px;font-size:15px}
+.what{color:var(--dim);margin:4px 0 8px}
+.p{font-size:14px;color:#cfc7bb;background:#0d0b0a;border:1px solid #2b2420;border-radius:6px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+button{height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--red);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+button.done{background:#2f5a2a}
+button:focus-visible{outline:2px solid #e8c766;outline-offset:2px}
+label.chk{display:flex;gap:8px;align-items:center;color:var(--dim);font-size:14px;cursor:pointer}
+label.chk input{width:20px;height:20px;accent-color:var(--red)}
+.count{font-family:'Special Elite',monospace;font-size:20px;color:var(--dim)}
+</style>
+</head>
+<body>
+<main>
+<h1>3:40</h1>
+<p class="lead">Le immagini da generare per il gioco: 4 pareti, 22 primi piani e 13 oggetti. Ognuna ha il <b>nome del file</b> da usare quando la salvi e una descrizione da copiare e incollare nell'AI.</p>
+<p class="count" id="count"></p>
+
+<h2>Come fare</h2>
+<ol class="steps">
+<li>Usa <b>ChatGPT</b>: è il più bravo a tenere la stessa stanza tra un'immagine e l'altra. Con la versione gratuita puoi generare poche immagini al giorno, quindi potrebbero servire più giorni.</li>
+<li>Fai <b>tutte le pareti e i primi piani nella stessa chat</b>, in ordine, iniziando dal messaggio di riferimento qui sotto. Gli oggetti puoi farli in una chat a parte.</li>
+<li>Se un'immagine non ti convince, chiedi «rifalla mantenendo la stessa stanza e la stessa luce».</li>
+<li>Salva ogni immagine con <b>esattamente il nome indicato</b>.</li>
+<li>Mettile tutte in una cartella di Google Drive chiamata <b>3-40 immagini</b> e dimmelo: le prendo io da lì.</li>
+</ol>
+<div class="box"><b>Importante:</b> nelle immagini non devono esserci scritte, numeri o lancette. Le lancette dell'orologio alle 3:40, i numeri del calendario e la scritta sul muro le aggiungo io nel gioco, perché le AI le sbagliano quasi sempre.</div>
+
+<div id="list"></div>
+</main>
+<script>
+{
+const STYLE='Photorealistic horror film still, 16:9 landscape. A windowless basement cell of a serial killer: raw grey concrete walls with damp stains, dark streaks and mould, dirty cracked concrete floor, low ceiling with exposed rusty pipes. The only light is a single bare incandescent bulb hanging from the centre of the ceiling: weak, warm yellow, with deep black shadows in the corners. Desaturated green-grey palette, film grain, slight vignette. No people, no text, no letters, no numbers.';
+const WALL=' View from a person standing in the middle of the room, eye level, 24mm lens. ';
+const CLOSE='Same basement, same lighting and colours as the previous images. Close-up photograph, 16:9 landscape, film grain, no people, no text, no letters, no numbers. ';
+const ITEM='Photorealistic product photo of a single object, centred, on a pure black background (#000000), lit from the top left by a dim warm light, square 1:1, no shadow on the background, no text. The object: ';
+const G=[
+ ['Messaggio di riferimento (mandalo per primo, non genera un file)',[
+  ['—','Da incollare all\'inizio della chat',"I'm making a horror escape-room game. I will ask you for many images of THE SAME ROOM from different angles and in close-up. Keep the room, the objects, the lighting and the colours consistent across all images. The room: "+STYLE+" Reply only 'ok' to this message."]
+ ]],
+ ['Le 4 pareti',[
+  ['parete_nord','Porta blindata, tastierino, grata in alto, tavolo con cinghie, sedia, pozza',STYLE+WALL+"View of the NORTH wall: in the centre an old grey steel security door, dented and scratched, with a sheet of paper taped to it at eye level; to the right of the door a small black numeric keypad on the wall; high up on the right, near the ceiling, a small rusty ventilation grate fixed with four bolts; on the left part of the wall, faint scratch marks in the concrete. In the foreground, in the middle of the room, an old wooden table with worn leather straps, and a wooden chair to the right of it. On the floor to the left of the table a dirty puddle of dark reddish-brown liquid, with a dark wet stain on the ceiling right above it."],
+  ['parete_est','Banco da lavoro con cassetto, pannello con le sagome degli attrezzi, lavandino',STYLE+WALL+"View of the EAST wall: on the left a heavy old wooden workbench with a single drawer; above it a pegboard where tools used to hang: only their outlines drawn in white marker remain (hammer, saw, knives), the tools are gone. On the right an old stained ceramic sink with a dripping tap and a rusty pipe going down to the floor."],
+  ['parete_sud','Brandina col materasso, catena al muro, baule col lucchetto',STYLE+WALL+"View of the SOUTH wall: on the left a narrow metal cot with a thin stained sagging mattress; a heavy rusty chain bolted to the wall next to the cot, its open end lying on the mattress; the space under the cot is pitch dark. On the right an old wooden trunk with metal bands, closed with a padlock."],
+  ['parete_ovest','Bacheca con le foto delle vittime, orologio SENZA lancette, calendario vuoto',STYLE+WALL+"View of the WEST wall: on the left a large corkboard covered with twelve small photographs of different missing people (men and women of different ages), connected by red string; one photograph is torn in half and only one half remains pinned. In the middle a simple round wall clock with a white face and NO hands. On the right a paper wall calendar with a blank grid and a red header, with nothing written on it."]
+ ]],
+ ['Primi piani',[
+  ['porta','Serratura e tastierino',CLOSE+"Close-up of the steel security door at eye level: the keyhole of a heavy lock, and to the right on the concrete wall a small black numeric keypad with 12 worn rubber buttons (no symbols on them) and a tiny dark display. The edge of the taped sheet of paper is visible at the top."],
+  ['porta_aperta','Finale: la porta aperta sulla scala',CLOSE+"The same steel door now wide open, seen from inside the basement: beyond it a narrow concrete staircase going up into darkness, at the top a faint cold blue night light. Hopeful but still eerie."],
+  ['grata_chiusa','La grata vista da vicino, dalla sedia',CLOSE+"Seen from slightly below, as if standing on a chair: the small rusty ventilation grate near the ceiling, fixed with four rusty hex bolts, darkness behind the slats."],
+  ['grata_aperta','La grata tolta, il condotto vuoto',CLOSE+"The same spot with the grate removed: the dark square opening of a dusty metal air duct, cobwebs, a few small grey bird feathers inside, the empty bolt holes around it. Leave the centre of the opening clear."],
+  ['muro_buio','Il muro graffiato al buio',CLOSE+"Close-up of the concrete wall in near darkness: deep scratch marks are barely visible, as if made by fingernails, but it is too dark to see them well."],
+  ['muro_torcia','Lo stesso muro illuminato dalla torcia',CLOSE+"The same patch of concrete wall lit by a narrow round flashlight beam: deep irregular scratches made by fingernails are clearly visible, with tiny dark stains in the grooves. Keep the centre of the beam relatively clear of large marks."],
+  ['tavolo_buio','Sotto il tavolo, buio pesto',CLOSE+"Close-up looking under the wooden table: pitch black, only the edges of the table legs and the underside of the tabletop barely visible."],
+  ['tavolo_luce','Sotto il tavolo con la torcia',CLOSE+"The same view under the wooden table lit by a flashlight beam: the rough underside of the tabletop with old dark stains, a few pieces of torn brown tape stuck to the wood, cobwebs. Leave a clear area in the centre."],
+  ['cassetto_chiuso','Il cassetto chiuso',CLOSE+"Close-up of the closed drawer of the wooden workbench: worn metal handle, scratches, dark stains on the wood."],
+  ['cassetto_aperto','Il cassetto aperto e vuoto',CLOSE+"The same drawer pulled open: inside it is empty except for dust, a few rusty screws and an old stained rag in a corner. The bottom of the drawer is clearly visible in the centre."],
+  ['lavandino','Dentro il lavandino, lo scarico',CLOSE+"Close-up looking down into the old stained ceramic sink: the drain hole in the centre, dark and deep, with a grimy partly broken metal strainer; brown water stains, a drop hanging from the tap."],
+  ['materasso','Il materasso sfondato',CLOSE+"Close-up of the thin stained mattress on the metal cot: sagging, torn fabric, a tear in the middle, the end of the heavy rusty chain lying on it."],
+  ['brandina','Sotto la brandina',CLOSE+"Close-up looking under the metal cot at floor level: dusty concrete floor in darkness, clumps of dust and hair. Leave a clear area of floor in the centre."],
+  ['baule_chiuso','Il baule chiuso col lucchetto a combinazione',CLOSE+"Close-up of the old wooden trunk with metal bands, closed with a heavy brass combination padlock with four number wheels."],
+  ['baule_aperto','Il baule aperto',CLOSE+"The same trunk with the lid open: inside, coiled ropes, old jute sacks, a roll of zip ties, a stained cloth. Leave a clear empty area on top in the centre."],
+  ['bacheca','La bacheca con la foto strappata',CLOSE+"Close-up of the corkboard: small photographs of missing people (anonymous, different ages) pinned with red pins and connected by red string; one photograph torn in half with only one half still pinned. Unsettling, like a police board made by the killer."],
+  ['bacheca_senza','La bacheca senza la mezza foto',CLOSE+"The same corkboard, identical, but where the torn half photograph was there is now only a red pin and a tiny torn corner of paper."],
+  ['orologio','L\'orologio SENZA lancette',CLOSE+"Close-up of the simple round wall clock with a white face and NO hands, plain tick marks instead of numbers, dirty cracked glass, slightly crooked on the concrete wall."],
+  ['orologio_retro','Il retro dell\'orologio aperto',CLOSE+"Close-up of the back of the same round wall clock, taken off the wall and lying face down on the concrete floor: the plastic battery compartment cover is open and the compartment is empty."],
+  ['calendario','Il calendario, di fronte, vuoto',CLOSE+"Perfectly front-on close-up of a paper wall calendar page: a blank grid of 5 rows and 7 columns, aged yellowish paper, water stains, a red header band. No numbers, no letters, nothing written."],
+  ['pozza','La pozza sul pavimento',CLOSE+"Close-up looking down at the floor: a puddle of thick dark reddish-brown liquid on dirty concrete, a few drops splashing in it, the edges dried and darker. Disturbing but not explicit."],
+  ['jumpscare','Il jumpscare: lui, appena intuibile',"Extremely dark photo, almost completely black, grainy and slightly blurred as if caught in a fraction of a second: in a doorway a very tall, thin human silhouette, face hidden in shadow, only two pale reflecting eyes visible. Terrifying but barely visible. 16:9 landscape, no text."]
+ ]],
+ ['Oggetti (puoi farli in una chat separata)',[
+  ['oggetto_moneta','Moneta',ITEM+"an old worn Italian 500 lire coin."],
+  ['oggetto_filo','Filo di ferro',ITEM+"a short piece of bent rusty steel wire from a mattress spring."],
+  ['oggetto_batterie','Batterie',ITEM+"two old AA batteries side by side."],
+  ['oggetto_torcia','Torcia',ITEM+"an old black metal flashlight, switched off."],
+  ['oggetto_foto_a','Mezza foto (sinistra)',ITEM+"the left half of a torn small photograph of a smiling young woman at a party."],
+  ['oggetto_foto_b','Mezza foto (destra)',ITEM+"the right half of a torn small photograph of a smiling young woman at a party."],
+  ['oggetto_foto','Foto ricomposta',ITEM+"a small photograph of a smiling young woman at a party, torn in two and taped back together with brown tape."],
+  ['oggetto_nastro','Nastro adesivo',ITEM+"a roll of brown packing tape."],
+  ['oggetto_chiave_inglese','Chiave inglese',ITEM+"an old rusty adjustable wrench with dark stains."],
+  ['oggetto_calamita','Calamita',ITEM+"a small red horseshoe magnet."],
+  ['oggetto_spago','Spago',ITEM+"a ball of coarse brown twine."],
+  ['oggetto_pesca','Calamita da pesca',ITEM+"a small red horseshoe magnet tied to a length of coarse brown twine, with a piece of bent steel wire holding it straight."],
+  ['oggetto_chiave','Chiave della porta',ITEM+"a heavy old brass key for a security door, wet and dirty."]
+ ]]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let done={};try{done=JSON.parse(localStorage.getItem('340done')||'{}')}catch(e){}
+const files=G.flatMap(g=>g[1]).filter(x=>x[0]!=='—');
+const list=document.getElementById('list');
+list.innerHTML=G.map(([t,items])=>`<h2>${esc(t)}</h2>`+items.map(([f,w,p],i)=>`<div class="it"><div class="top"><span class="fn">${f==='—'?'Riferimento':`<code>${esc(f)}.png</code>`}</span>
+<span style="display:flex;gap:12px;align-items:center">${f==='—'?'':`<label class="chk"><input type="checkbox" id="c-${f}" data-f="${f}" ${done[f]?'checked':''}> fatta</label>`}<button data-p="${esc(p)}">Copia descrizione</button></span></div>
+<div class="what">${esc(w)}</div><div class="p">${esc(p)}</div></div>`).join('')).join('');
+const count=()=>document.getElementById('count').textContent=`${files.filter(x=>done[x[0]]).length} di ${files.length} immagini fatte`;
+count();
+list.addEventListener('click',async e=>{const b=e.target.closest('button[data-p]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.p);b.textContent='Copiata';b.classList.add('done');setTimeout(()=>{b.textContent='Copia descrizione';b.classList.remove('done')},1800)}catch(err){b.textContent='Seleziona il testo e copia'}});
+list.addEventListener('change',e=>{const c=e.target.closest('[data-f]');if(!c)return;done[c.dataset.f]=c.checked;try{localStorage.setItem('340done',JSON.stringify(done))}catch(err){}count()});
+}
+</script>
+</body>
+</html>
