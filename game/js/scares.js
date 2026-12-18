@@ -31,7 +31,13 @@ var Scares = (function () {
     sch.last = t;
     return out;
   }
-  const api = { create, due, KINDS };
+  // Ritorno dopo una pausa lunga: segna come passati gli eventi persi senza suonarli.
+  function skip(sch, t) {
+    D.TIMELINE.forEach((ev, i) => { if (ev.atMs <= t) sch.fired.add(i); });
+    if (sch.next <= t) sch.next = nextRandom(sch, t);
+    sch.last = t;
+  }
+  const api = { create, due, skip, KINDS };
   if (typeof module !== 'undefined') module.exports = api;
   return api;
 })();

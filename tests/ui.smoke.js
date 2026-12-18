@@ -110,6 +110,43 @@ async function main(url = GAME) {
     ok(/È tornato/.test(await p.textContent('#end')), 'lost screen');
     ok(await p.evaluate(() => window.__340.events.includes('jumpscare')), 'jumpscare shown');
 
+    // 6. Correzioni dalla revisione
+    // 6a. frecce della tastiera durante l'intro: nessun errore
+    p = watch(await b.newPage({ viewport: { width: 1280, height: 720 } }));
+    await p.goto(url); await p.keyboard.press('ArrowLeft'); await p.keyboard.press('Escape');
+    // 6b. pannelli su schermo piccolo: tutto visibile senza scorrere
+    p = watch(await b.newPage({ viewport: { width: 640, height: 360 } }));
+    await p.goto(url); await startGame(p);
+    await p.evaluate(() => { const s = __340.state; s.f.chair = 1; });
+    for (const [w, id, inner] of [['sud', 'baule', 'baule_int'], ['nord', 'porta', 'tastierino'], ['ovest', 'calendario']]) {
+      await goto(p, w); await hs(p, id); if (inner) await hs(p, inner);
+      await p.waitForSelector('#panel.on');
+      const m = await p.evaluate(() => { const c = document.getElementById('card'); const inV = el => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; };
+        const okBtn = document.querySelector('[data-k="OK"]') || document.getElementById('tryl') || c; return { fit: c.scrollHeight <= c.clientHeight + 1, ok: inV(okBtn), close: inV(document.querySelector('[data-close]')) }; });
+      ok(m.fit && m.ok && m.close, `panel ${id} fits 640x360: ${JSON.stringify(m)}`);
+      await p.click('[data-close]');
+    }
+    // 6c. audio: riprende anche con un tocco (touchend/pointerup), non solo con pointerdown
+    const tctx = await b.newContext({ viewport: { width: 1280, height: 720 }, hasTouch: true, isMobile: false });
+    await tctx.addInitScript(() => { const r = AudioContext.prototype.resume; window.__resumes = []; AudioContext.prototype.resume = function () { window.__resumes.push(window.event ? window.event.type : 'none'); return r.call(this); }; const A = window.AudioContext; window.AudioContext = function (...x) { const c = new A(...x); window.__ac = c; return c; }; window.AudioContext.prototype = A.prototype; });
+    p = watch(await tctx.newPage()); await p.goto(url); await startGame(p);
+    await p.evaluate(async () => { await window.__ac.suspend(); window.__resumes.length = 0; });
+    await p.tap('[data-h="porta"]');
+    ok(await p.evaluate(() => window.__resumes.some(t => ['touchend', 'pointerup', 'click'].includes(t))), 'resume on a gesture event: ' + await p.evaluate(() => window.__resumes.join(',')));
+    // 6d. tempo scaduto con l'audio sospeso: buio finché non si tocca, poi jumpscare
+    const sctx = await b.newContext({ viewport: { width: 1280, height: 720 } });
+    await sctx.addInitScript(() => { const A = window.AudioContext; window.AudioContext = function (...a) { const c = new A(...a); window.__ac = c; return c; }; window.AudioContext.prototype = A.prototype; });
+    p = watch(await sctx.newPage());
+    const u2 = new URL(url); u2.searchParams.set('dur', '3');
+    await p.goto(u2.href); await startGame(p);
+    await p.evaluate(() => window.__ac.suspend());
+    await p.waitForTimeout(5000);
+    ok(!(await p.isVisible('#end.on')), 'loss waits for a tap while audio is suspended');
+    ok(!(await p.evaluate(() => window.__340.events.includes('jumpscare'))), 'no silent jumpscare');
+    await p.mouse.click(640, 360);
+    await p.waitForSelector('#end.on', { timeout: 10000 });
+    ok(await p.evaluate(() => window.__340.events.includes('jumpscare')), 'jumpscare after the tap');
+
     ok(errors.length === 0, 'page errors: ' + errors.join(' | '));
     console.log('OK');
   } finally { await b.close(); }

@@ -4,6 +4,7 @@ var Audio340 = (function () {
   let hbTimer = null, hbBpm = 0;
 
   const now = () => ctx.currentTime;
+  const live = () => ctx && ctx.state === 'running';
 
   function makeNoise() {
     const b = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = b.getChannelData(0);
@@ -54,7 +55,7 @@ var Audio340 = (function () {
     ctx.resume();
     ambience(true);
   }
-  const resume = () => { if (ctx && ctx.state !== 'running') ctx.resume(); };
+  const resume = () => (ctx && ctx.state !== 'running' && ctx.state !== 'closed') ? ctx.resume().catch(() => {}) : Promise.resolve();
   const state = () => ctx ? ctx.state : 'none';
   function setMuted(m) { muted = m; if (master) master.gain.setTargetAtTime(m ? 0 : 0.9, now(), 0.05); }
 
@@ -81,7 +82,7 @@ var Audio340 = (function () {
   function flickerBuzz(on) { if (ctx && buzzGain) buzzGain.gain.setTargetAtTime(on ? 0.05 : 0.006, now(), 0.01); }
 
   function drip() {
-    if (!ctx) return;
+    if (!live()) return;
     const t = now(), o = ctx.createOscillator(), g = ctx.createGain();
     o.type = 'sine'; o.frequency.setValueAtTime(1500 + Math.random() * 500, t); o.frequency.exponentialRampToValueAtTime(500, t + 0.09);
     env(g, t, 0.22, 0.003, 0.14); o.connect(g).connect(fxBus); o.start(t); o.stop(t + 0.2);
@@ -135,22 +136,23 @@ var Audio340 = (function () {
     env(g, t, 0.05, 0.3, 1); o.connect(g).connect(fxBus); o.start(t); o.stop(t + 1.5);
     thud(t + 1.4, 1);
   }
-  function lockClick() { if (!ctx) return; const t = now(); metal(t); noiseHit(t + 0.25, 0.08, 0.6, 'bandpass', 1800, 2); thud(t + 0.3, 0.4); }
+  function lockClick() { if (!live()) return; const t = now(); metal(t); noiseHit(t + 0.25, 0.08, 0.6, 'bandpass', 1800, 2); thud(t + 0.3, 0.4); }
 
-  function event(kind) { if (!ctx) return; ({ pipes, car, steps, door })[kind](now() + 0.05); }
-  function scare(kind) { if (!ctx) return; ({ thud, metal, birds, scratch, silence })[kind](now() + 0.05); }
+  function event(kind) { if (!live()) return; ({ pipes, car, steps, door })[kind](now() + 0.05); }
+  function scare(kind) { if (!live()) return; ({ thud, metal, birds, scratch, silence })[kind](now() + 0.05); }
 
   // ---- battito: lub-dub, si adatta al bpm corrente
   function beat() {
     if (!ctx || !hbBpm) { hbTimer = null; return; }
+    hbTimer = setTimeout(beat, 60000 / hbBpm);
+    if (!live()) return;
     const t = now();
     osc('sine', 45, t, 0.18, 0.7, master); osc('sine', 40, t + 0.22, 0.2, 0.5, master);
-    hbTimer = setTimeout(beat, 60000 / hbBpm);
   }
   function heartbeat(bpm) { hbBpm = bpm; if (bpm && !hbTimer) beat(); }
 
   function jumpscare() {
-    if (!ctx) return;
+    if (!live()) return;
     const t = now(), shaper = ctx.createWaveShaper(), curve = new Float32Array(1024);
     for (let i = 0; i < 1024; i++) { const x = i / 512 - 1; curve[i] = Math.tanh(x * 8); }
     shaper.curve = curve;

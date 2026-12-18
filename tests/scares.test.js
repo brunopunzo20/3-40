@@ -44,3 +44,14 @@ test('due is idempotent for the same time', () => {
   Scares.due(sch, 300000);
   assert.deepEqual(Scares.due(sch, 300000), []);
 });
+
+test('skip catches up without firing', () => {
+  const sch = Scares.create(seeded(7));
+  Scares.due(sch, 600000);
+  Scares.skip(sch, 2700000);
+  assert.deepEqual(Scares.due(sch, 2700000), []);
+  const later = [];
+  for (let t = 2701000; t <= 3600000; t += 1000) later.push(...Scares.due(sch, t));
+  assert.ok(later.includes('door'), 'future timeline still fires');
+  assert.ok(!later.includes('steps'), 'missed timeline event stays skipped');
+});
