@@ -27,9 +27,9 @@ header{display:flex;align-items:center;gap:14px;padding:4px 12px;font-family:'Sp
 #bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #ov{position:absolute;inset:0;pointer-events:none}
-#ov img{position:absolute;mix-blend-mode:lighten;transform:translate(-50%,-50%);filter:brightness(.8) contrast(1.05)}
+#ov img{position:absolute;transform:translate(-50%,-50%);filter:brightness(.82) contrast(1.05) drop-shadow(0 6px 6px rgba(0,0,0,.7))}
 #ov img.glint{animation:glint 2.4s infinite}
-@keyframes glint{0%,70%,100%{filter:brightness(.5)}80%{filter:brightness(1.6)}}
+@keyframes glint{0%,70%,100%{filter:brightness(.6) drop-shadow(0 4px 4px rgba(0,0,0,.7))}80%{filter:brightness(1.6) drop-shadow(0 0 6px rgba(255,230,170,.8))}}
 #ov svg{position:absolute;inset:0;width:100%;height:100%}
 #ov .beam{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,240,190,.32),rgba(255,240,190,.08) 35%,transparent 60%);mix-blend-mode:screen}
 #hs{position:absolute;inset:0}
@@ -71,11 +71,11 @@ footer{display:flex;gap:8px;align-items:center;padding:6px 10px}
 .keys{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center}
 .keys button{height:52px;font:24px 'Special Elite',monospace;border:0;border-radius:8px;background:#2b2521;cursor:pointer}
 .calwrap{position:relative;width:min(640px,82vw);aspect-ratio:16/9;background:#000 center/cover no-repeat}
-.cal{position:absolute;left:18%;top:22%;width:64%;height:70%;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,1fr);font-family:'Special Elite',monospace;color:#2a2420}
+.cal{position:absolute;left:6.5%;top:24%;width:87%;height:68.5%;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,1fr);font-family:'Special Elite',monospace;color:#2a2420}
 .cal div{position:relative;font-size:clamp(11px,1.8vw,17px);text-align:left;padding:1px 4px}
 .cal .c::after{content:'';position:absolute;inset:6% 10%;border:2px solid #a3201a;border-radius:50%;transform:rotate(-8deg)}
 .cal .c i{position:absolute;right:4px;bottom:1px;font-size:.8em;color:#8f1c16;font-style:normal}
-.calhead{position:absolute;left:18%;top:8%;width:64%;text-align:center;font:clamp(16px,3vw,28px) 'Special Elite',monospace;color:#f1e7d8}
+.calhead{position:absolute;left:6.5%;top:9%;width:87%;text-align:center;font:clamp(16px,3vw,28px) 'Special Elite',monospace;color:#f1e7d8}
 
 #intro{position:fixed;inset:0;background:#000;z-index:20;overflow:hidden;display:grid;place-items:center}
 #crawl{position:absolute;left:50%;width:min(680px,88vw);transform:translateX(-50%);top:100%;font:22px/1.7 'Special Elite',monospace;color:#cfc5b7;animation:crawl 50s linear forwards;text-align:center}

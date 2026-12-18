@@ -1,5 +1,10 @@
 {
   "name": "tre-quaranta",
   "private": true,
-  "scripts": { "test": "node --test tests/*.test.js" }
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "three": "^0.170.0"
+  }
 }

@@ -26,82 +26,82 @@ var Data = (function () {
   // rect: [x, y, w, h] in % dell'immagine 16:9
   const VIEWS = {
     nord: { name: 'Parete nord', hotspots: [
-      { id: 'muro', name: 'Muro graffiato', zoom: 'muro', rect: [12, 28, 22, 18] },
-      { id: 'porta', name: 'Porta blindata', zoom: 'porta', rect: [40, 22, 20, 56] },
-      { id: 'grata', name: 'Grata di ventilazione', zoom: 'grata', rect: [72, 7, 15, 13] },
-      { id: 'sedia', name: 'Sedia', rect: [73, 66, 10, 28] },
-      { id: 'tavolo', name: 'Tavolo', zoom: 'tavolo', rect: [27, 78, 40, 20] },
-      { id: 'pozza', name: 'Pozza', zoom: 'pozza', rect: [6, 82, 18, 12] }
+      { id: 'muro', name: 'Muro graffiato', zoom: 'muro', rect: [1, 30, 17, 24] },
+      { id: 'porta', name: 'Porta blindata', zoom: 'porta', rect: [42, 28, 20, 36] },
+      { id: 'grata', name: 'Grata di ventilazione', zoom: 'grata', rect: [87, 11, 9, 20] },
+      { id: 'sedia', name: 'Sedia', rect: [61, 60, 11, 29] },
+      { id: 'tavolo', name: 'Tavolo', zoom: 'tavolo', rect: [37.5, 64, 23, 29] },
+      { id: 'pozza', name: 'Pozza', zoom: 'pozza', rect: [16, 80, 17, 10] }
     ] },
     est: { name: 'Parete est', hotspots: [
-      { id: 'attrezzi', name: 'Pannello degli attrezzi', rect: [9, 16, 38, 31] },
-      { id: 'cassetto', name: 'Banco da lavoro', zoom: 'cassetto', rect: [8, 52, 41, 26] },
-      { id: 'rubinetto', name: 'Rubinetto', rect: [65, 24, 21, 16] },
-      { id: 'lavandino', name: 'Lavandino', zoom: 'lavandino', rect: [59, 44, 30, 18] }
+      { id: 'attrezzi', name: 'Pannello degli attrezzi', rect: [22.5, 31.5, 23, 24] },
+      { id: 'cassetto', name: 'Banco da lavoro', zoom: 'cassetto', rect: [16.5, 59, 30, 24] },
+      { id: 'rubinetto', name: 'Rubinetto', rect: [65.5, 45, 7, 7] },
+      { id: 'lavandino', name: 'Lavandino', zoom: 'lavandino', rect: [62, 52, 14, 13] }
     ] },
     sud: { name: 'Parete sud', hotspots: [
-      { id: 'catena', name: 'Catena', rect: [5, 34, 14, 22] },
-      { id: 'materasso', name: 'Materasso', zoom: 'materasso', rect: [11, 56, 43, 12] },
-      { id: 'brandina', name: 'Sotto la brandina', zoom: 'brandina', rect: [11, 68, 43, 11] },
-      { id: 'baule', name: 'Baule', zoom: 'baule', rect: [62, 52, 27, 27] }
+      { id: 'catena', name: 'Catena', rect: [30, 45, 7, 18] },
+      { id: 'materasso', name: 'Materasso', zoom: 'materasso', rect: [13.5, 63, 30.5, 10.5] },
+      { id: 'brandina', name: 'Sotto la brandina', zoom: 'brandina', rect: [13, 73.5, 32, 10] },
+      { id: 'baule', name: 'Baule', zoom: 'baule', rect: [60.5, 61, 19.5, 21] }
     ] },
     ovest: { name: 'Parete ovest', hotspots: [
-      { id: 'bacheca', name: 'Bacheca', zoom: 'bacheca', rect: [9, 16, 36, 40] },
-      { id: 'orologio', name: 'Orologio', zoom: 'orologio', rect: [53, 17, 13, 23] },
-      { id: 'calendario', name: 'Calendario', rect: [73, 19, 16, 36] }
+      { id: 'bacheca', name: 'Bacheca', zoom: 'bacheca', rect: [22.5, 32, 22, 26.5] },
+      { id: 'orologio', name: 'Orologio', zoom: 'orologio', rect: [46, 30, 8, 15] },
+      { id: 'calendario', name: 'Calendario', rect: [64, 37, 9.5, 19] }
     ] }
   };
 
   // Primi piani. image(f) → chiave immagine. items: oggetti sovrapposti finché visibili.
   const CLOSEUPS = {
     porta: { name: 'Porta blindata', image: () => 'porta', hotspots: [
-      { id: 'serratura', name: 'Serratura', rect: [30, 40, 18, 26] },
-      { id: 'tastierino', name: 'Tastierino', rect: [62, 30, 20, 40] },
-      { id: 'biglietto', name: 'Biglietto', rect: [25, 0, 40, 16] }
+      { id: 'serratura', name: 'Serratura', rect: [35, 70, 21, 22] },
+      { id: 'tastierino', name: 'Tastierino', rect: [65, 20, 15, 36] },
+      { id: 'biglietto', name: 'Biglietto', rect: [2, 0, 23, 47] }
     ] },
     grata: { name: 'Grata', image: f => f.grata ? 'grata_aperta' : 'grata_chiusa', hotspots: [
-      { id: 'grata_vano', name: 'Grata', rect: [25, 20, 50, 60] }
-    ], items: [{ item: 'spago', at: [40, 40, 20], when: f => f.grata && !f.spago }] },
+      { id: 'grata_vano', name: 'Grata', rect: [33, 23, 31, 60] }
+    ], items: [{ item: 'spago', at: [42, 46, 14], when: f => f.grata && !f.spago }] },
     muro: { name: 'Muro', image: f => f.writing ? 'muro_torcia' : 'muro_buio', hotspots: [
-      { id: 'graffi', name: 'Graffi', rect: [15, 15, 70, 70] }
+      { id: 'graffi', name: 'Graffi', rect: [22, 25, 50, 60] }
     ] },
     tavolo: { name: 'Sotto il tavolo', image: f => f.lit ? 'tavolo_luce' : 'tavolo_buio', hotspots: [
       { id: 'sotto_tavolo', name: 'Sotto il piano', rect: [15, 15, 70, 70] }
     ], items: [
-      { item: 'foto_a', at: [38, 35, 14], when: f => f.lit && !f.halfA },
-      { item: 'nastro', at: [54, 38, 12], when: f => f.lit && !f.halfA }
+      { item: 'foto_a', at: [34, 38, 13], when: f => f.lit && !f.halfA },
+      { item: 'nastro', at: [55, 42, 10], when: f => f.lit && !f.halfA }
     ] },
     pozza: { name: 'Pozza', image: () => 'pozza', hotspots: [
-      { id: 'liquido', name: 'Pozza', rect: [20, 30, 60, 55] }
+      { id: 'liquido', name: 'Pozza', rect: [28, 38, 44, 38] }
     ] },
     cassetto: { name: 'Cassetto', image: f => f.drawer ? 'cassetto_aperto' : 'cassetto_chiuso', hotspots: [
       { id: 'cassetto_int', name: 'Cassetto', rect: [15, 20, 70, 65] }
-    ], items: [{ item: 'torcia_scarica', at: [38, 42, 24], when: f => f.drawer && !f.drawerTaken }] },
+    ], items: [{ item: 'torcia_scarica', at: [34, 44, 22], when: f => f.drawer && !f.drawerTaken }] },
     lavandino: { name: 'Lavandino', image: () => 'lavandino', hotspots: [
-      { id: 'scarico', name: 'Scarico', rect: [38, 36, 24, 30] }
-    ], items: [{ item: 'chiave_porta', at: [47, 47, 6], when: f => !f.key, glint: true }] },
+      { id: 'scarico', name: 'Scarico', rect: [40, 32, 22, 18] }
+    ], items: [{ item: 'chiave_porta', at: [52, 47, 9], when: f => !f.key, glint: true }] },
     materasso: { name: 'Materasso', image: () => 'materasso', hotspots: [
-      { id: 'molla', name: 'Materasso', rect: [10, 20, 80, 65] }
-    ], items: [{ item: 'filo', at: [46, 40, 14], when: f => !f.filo }] },
+      { id: 'molla', name: 'Materasso', rect: [5, 35, 85, 40] }
+    ], items: [{ item: 'filo', at: [42, 46, 18], when: f => !f.filo }] },
     brandina: { name: 'Sotto la brandina', image: () => 'brandina', hotspots: [
       { id: 'sotto_branda', name: 'Pavimento', rect: [10, 30, 80, 60] }
-    ], items: [{ item: 'moneta', at: [55, 62, 6], when: f => !f.coin }] },
+    ], items: [{ item: 'moneta', at: [55, 64, 6], when: f => !f.coin }] },
     baule: { name: 'Baule', image: f => f.chest ? 'baule_aperto' : 'baule_chiuso', hotspots: [
-      { id: 'baule_int', name: 'Baule', rect: [15, 20, 70, 65] }
+      { id: 'baule_int', name: 'Baule', rect: [12, 15, 76, 70] }
     ], items: [
-      { item: 'chiave_inglese', at: [36, 30, 18], when: f => f.chest && !f.chestTaken },
-      { item: 'calamita', at: [56, 34, 12], when: f => f.chest && !f.chestTaken }
+      { item: 'chiave_inglese', at: [30, 18, 18], when: f => f.chest && !f.chestTaken },
+      { item: 'calamita', at: [56, 20, 11], when: f => f.chest && !f.chestTaken }
     ] },
     bacheca: { name: 'Bacheca', image: f => f.halfB ? 'bacheca_senza' : 'bacheca', hotspots: [
       { id: 'foto_strappata', name: 'Foto strappata', rect: [10, 10, 80, 80] }
     ] },
     orologio: { name: 'Orologio', image: f => f.clock ? 'orologio_retro' : 'orologio', hotspots: [
       { id: 'orologio_int', name: 'Orologio', rect: [28, 10, 44, 80] }
-    ], items: [{ item: 'batterie', at: [44, 42, 12], when: f => f.clock && !f.batt }] }
+    ], items: [{ item: 'batterie', at: [40, 52, 13], when: f => f.clock && !f.batt }] }
   };
 
   // Lancette dell'orologio: centro e raggio in % (parete ovest e primo piano).
-  const CLOCK = { ovest: { c: [59.5, 28.5], r: 6.5 }, orologio: { c: [50, 50], r: 30 } };
+  const CLOCK = { ovest: { c: [50, 37.4], r: 4.6 }, orologio: { c: [50, 50], r: 30 } };
 
   const TEXT = {
     tooMany: 'Usa un oggetto alla volta. Per unirli premi Combina.',
@@ -123,14 +123,14 @@ var Data = (function () {
   };
 
   // Gocce dal soffitto: da dove cadono e dove finiscono (in % dell'immagine), size = grandezza delle increspature.
-  const DRIPS = { nord: { from: [15, 0], to: [15, 88], size: 1 }, pozza: { from: [50, 0], to: [50, 57], size: 4 } };
+  const DRIPS = { nord: { from: [25, 7], to: [25, 85], size: 1 }, pozza: { from: [49, 0], to: [49, 58], size: 4 } };
 
   // Eventi fissi della scaletta (ms dall'inizio)
   const TIMELINE = [[5, 'pipes'], [12, 'car'], [20, 'pipes'], [28, 'car'], [40, 'steps'], [50, 'door']]
     .map(([m, kind]) => ({ atMs: m * 60000, kind }));
 
   // Immagini: nomi esatti dell'elenco "3:40 — immagini da generare". EXT cambia quando arrivano quelle vere.
-  const EXT = 'svg';
+  const EXT = 'webp';
   const IMAGE_NAMES = [
     'parete_nord', 'parete_est', 'parete_sud', 'parete_ovest',
     'porta', 'porta_aperta', 'grata_chiusa', 'grata_aperta', 'muro_buio', 'muro_torcia', 'tavolo_buio', 'tavolo_luce',

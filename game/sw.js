@@ -1,5 +1,5 @@
 /* 3:40 — service worker: tiene tutto il gioco in memoria per giocare offline. */
-const CACHE = '340-v1';
+const CACHE = '340-v2';
 importScripts('js/data.js');
 const FILES = ['./', 'index.html', 'css/style.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'js/data.js', 'js/engine.js', 'js/timer.js', 'js/scares.js', 'js/audio.js', 'js/fx.js', 'js/render.js', 'js/main.js',
