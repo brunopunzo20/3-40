@@ -100,5 +100,24 @@
   addEventListener('pointerdown', () => Audio340.resume(), true);
   setInterval(tick, 250);
 
+  // Installazione: suggerimento adatto al dispositivo, registrazione del service worker.
+  (function install() {
+    const box = document.getElementById('install');
+    const standalone = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
+    if (standalone || !box) return;
+    const ua = navigator.userAgent;
+    if (/iPhone|iPad|iPod/.test(ua)) box.textContent = 'Per installarlo su iPhone: apri il link in Safari (se sei in WhatsApp, tocca i tre puntini e scegli Safari), poi Condividi → Aggiungi alla schermata Home.';
+    else if (/Android/.test(ua)) box.textContent = 'Per installarlo: menu ⋮ del browser → Installa app (o Aggiungi a schermata Home).';
+    else box.textContent = 'Puoi installarlo dal pulsante di installazione nella barra degli indirizzi del browser.';
+    addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      const b = document.createElement('button');
+      b.className = 'btn'; b.textContent = 'Installa il gioco';
+      b.onclick = () => { e.prompt(); b.remove(); };
+      box.textContent = ''; box.appendChild(b);
+    });
+  })();
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+
   window.__340 = { get state() { return S; }, get busy() { return Render.busy; }, events: log, redraw() { draw(); }, audioState: () => Audio340.state() };
 })();
